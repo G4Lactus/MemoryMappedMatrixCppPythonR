@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug with LLDB (Clang build)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${fileDirname}/${fileBasenameNoExtension}",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "stopOnEntry": false,
+      "preLaunchTask": "build-clang"
+    },
+    {
+      "name": "Debug with LLDB (GCC build)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${fileDirname}/${fileBasenameNoExtension}",
+      "args": [],
+      "cwd": "${fileDirname}",
+      "stopOnEntry": false,
+      "preLaunchTask": "build-gcc"
+    },
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/fabianscheidt/Documents/C++/CppPackageRPythonBindings/src",
+      "program": "/Users/fabianscheidt/Documents/C++/CppPackageRPythonBindings/src/build/Debug/outDebug"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "build-clang",
+            "command": "/usr/bin/clang++",
+            "args": [
+                // Include path flags
+                "-I/opt/homebrew/include/eigen3",
+                "-I/opt/homebrew/include/",
+                "-I/opt/homebrew/opt/openblas/include",
+                "-I/opt/homebrew/opt/lapack/include",
+                // Compiler args
+                "-std=c++20",
+                "-fcolor-diagnostics",
+                "-fansi-escape-codes",
+                "-g",     // enable debugging symbols
+                "-O2",    // do not place behind -o, ow. outputname interpretation
+                "-Wno-deprecated-declarations",
+                "${file}", // src file deep in src/
+                "-o",      // output, last arg in Compiler arg list before path
+                "${workspaceFolder}/build/testbuild/${relativeFileDirname}/${fileBasenameNoExtension}", // output under build
+                // Linker flags
+                "-L/opt/homebrew/lib",
+                "-L/opt/homebrew/opt/openblas/lib",
+                "-L/opt/homebrew/opt/lapack/lib",
+                "-lopenblas",
+                "-llapack",
+                "-lboost_serialization"
+            ],
+            "options": { "cwd": "${fileDirname}" },
+            "problemMatcher": [ "$gcc" ],
+            "group": {"kind": "build"},
+            "detail": "Build with Apple Clang (arm64) at: /usr/bin/clang++"
+        },
+        {
+            "type": "cppbuild",
+            "label": "build-gcc",
+            "command": "/opt/homebrew/bin/g++-15",
+            "args": [
+                // Include path flags
+                "-I/opt/homebrew/include/eigen3",
+                "-I/opt/homebrew/include/",
+                "-I/opt/homebrew/opt/openblas/include",
+                "-I/opt/homebrew/opt/lapack/include",
+                // Compiler args
+                "-fdiagnostics-color=always",
+                "-g",
+                "-O2",
+                "-std=c++20",
+                "-Wno-deprecated-declarations",
+                "${file}",
+                "-o",
+                "${workspaceFolder}/build/testbuild/${relativeFileDirname}/${fileBasenameNoExtension}", // output under build
+                // Linker flags
+                "-L/opt/homebrew/lib",
+                "-L/opt/homebrew/opt/openblas/lib",
+                "-L/opt/homebrew/opt/lapack/lib",
+                "-lopenblas",
+                "-llapack",
+                "-lboost_serialization"
+            ],
+            "options": { "cwd": "${fileDirname}" },
+            "problemMatcher": ["$gcc"],
+            "group": {"kind": "build"},
+            "detail": "Build with Homebrew GCC (arm64)"
+        },
+        {
+            "type": "shell",
+            "label": "build-clang-with-script",
+            "command": "${workspaceFolder}/vscode_build_clang.sh",
+            "args": [ "${file}" ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$gcc"],
+            "group": {"kind": "build"},
+            "detail": "Build using clang wrapper script"
+        },
+        {
+            "type": "shell",
+            "label": "build-gcc-with-script",
+            "command": "${workspaceFolder}/vscode_build_gcc.sh",
+            "args": [ "${file}" ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$gcc"],
+            "group": {"kind": "build"},
+            "detail": "Build using GCC wrapper script"
+        }
+    ]
+}
