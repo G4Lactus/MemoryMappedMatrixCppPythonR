@@ -1,0 +1,16 @@
+# Install: conda env create -f ./path/to/install_prequisites.yml
+# Activate: conda activate cpp-py-dev
+#
+name: cpp-py-dev
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pybind11
+  - eigen
+  - armadillo
+  - openblas
+  - lapack
+  - numpy
+  - compilers   # conda-forge compilers
+  - cmake       # conda cmake
